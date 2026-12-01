@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@12.25.1",
   "scripts": {
     "build": "astro build",
     "dev": "astro dev",
@@ -12,29 +13,26 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/react": "^7.1.7",
+    "@astrojs/react": "^7.1.9",
     "@fontsource-variable/geist": "^5.3.0",
     "@fontsource-variable/geist-mono": "^5.3.0",
     "@fumadocs/astro": "0.3.0",
     "@microsoft/focusgroup-polyfill": "^1.6.0",
     "@oddbird/popover-polyfill": "^0.7.3",
-    "astro": "^7.4.10",
-    "fumadocs-core": "16.19.4",
-    "fumadocs-ui": "npm:@fumadocs/base-ui@16.19.4",
+    "astro": "^7.4.13",
+    "fumadocs-core": "16.19.8",
+    "fumadocs-ui": "npm:@fumadocs/base-ui@16.19.8",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "@types/mdx": "^2.0.14",
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "shiki": "^4.6.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2"
-  },
-  "overrides": {
-    "@fumadocs/satteri": "0.8.0"
   }
 }

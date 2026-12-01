@@ -8,7 +8,7 @@ let cleanups: Array<() => void> = [];
 let menuOpen = false;
 
 if (!Object.hasOwn(HTMLElement.prototype, 'focusGroup')) {
-  void import('@microsoft/focusgroup-polyfill').then(({ polyfill }) => polyfill());
+  void import('@microsoft/focusgroup-polyfill').then(({ polyfill }) => polyfill(document.body));
 }
 
 if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
@@ -73,7 +73,7 @@ document.addEventListener(
 
 if (!('CommandEvent' in window)) {
   document.addEventListener('click', (event) => {
-    const button = (event.target as HTMLElement).closest?.('button[command^="--copy"]');
+    const button = (event.target as HTMLElement).closest?.<HTMLElement>('button[command^="--copy"]');
     if (!button) return;
     const target = document.getElementById(button.getAttribute('commandfor') ?? '');
     if (target) void copy(button, target);
@@ -86,7 +86,11 @@ function selectTab(root: HTMLElement, name: string) {
     tab.setAttribute('aria-selected', String(active));
     tab.toggleAttribute('focusgroupstart', active);
     if (active) {
-      tab.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
+      tab.scrollIntoView({
+        block: 'nearest',
+        inline: 'nearest',
+        container: 'nearest',
+      } as ScrollIntoViewOptions);
     }
   }
   for (const panel of root.querySelectorAll<HTMLElement>('[data-panel]')) {
